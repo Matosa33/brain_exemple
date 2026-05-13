@@ -1,51 +1,76 @@
 <!--
 ════════════════════════════════════════════════════════════════════
-CONSIGNES POUR CE FICHIER — glossary.md
+CONSIGNES INTRANSIGEANTES — glossary.md
 ════════════════════════════════════════════════════════════════════
 
 RÔLE
-  Lexique du projet. Définit TOUS les termes métier, acronymes,
-  sélecteurs DOM critiques, identifiants magiques, noms internes.
-  Analogue cérébral : aire de Wernicke (compréhension du langage spécifique).
+  Lexique projet. Termes métier, acronymes, identifiants critiques,
+  sélecteurs DOM, noms internes. Zone cérébrale : aire de Wernicke.
 
-QUAND LE LIRE
-  À chaque INIT. Scan rapide pour rafraîchir le vocabulaire.
-  En profondeur quand on reprend le projet à froid.
+QUAND LIRE
+  À l'INIT (étape 6). Scan rapide.
+  Lecture deep quand on reprend le projet après long break.
 
-QUAND L'ÉCRIRE
-  Dès qu'un terme spécifique est utilisé 2+ fois dans le brain ou le code.
-  Append-oriented (on ajoute, on ne supprime quasi jamais).
+QUAND ÉCRIRE
+  Dès qu'un terme apparaît 2+ fois dans brain ou code et n'est pas trivial.
+  Append-oriented (on ajoute, on supprime quasi jamais).
 
-STRUCTURE STRICTE
-  - 1 entrée = 1 paragraphe court (2-5 lignes)
-  - Format :
-      **Terme** : définition + pourquoi c'est important dans ce projet spécifiquement.
-  - Regroupement : par thème (sections ##) OU par ordre alphabétique.
-    Choisir UNE convention au début du projet et la tenir.
+RÈGLES INTRANSIGEANTES
+  R-GLO-1 : 1 entrée = 1 paragraphe court (2-5 lignes max).
+            Format strict : **Terme** : définition + pertinence projet.
+  R-GLO-2 : Choisir UNE convention au bootstrap (alphabétique OU thématique)
+            et la TENIR. Pas de mix.
+  R-GLO-3 : Critère pour entrée : tout terme dont l'absence de définition
+            ferait perdre 5+ minutes à un nouvel arrivant ou agent IA.
 
-CRITÈRE POUR UNE ENTRÉE
-  - Terme acronyme (KD, ADR, E2E...)
-  - Concept métier spécifique au domaine
-  - Nom interne (Business vs Furu, sem.*.server.click...)
-  - Sélecteur DOM / API endpoint critique
-  - Tout terme dont l'absence de définition fait perdre 5+ minutes à un nouvel arrivant
+ANTI-PATTERNS
+  ❌ "FCR : Feed Conversion Ratio" sans contexte projet
+     → Ajouter pourquoi c'est central ICI.
+  ❌ Définition de 30 lignes
+     → Si trop long, c'est un concept → context.md ou learnings.md.
+
+SYNAPSES
+  ⬇ DÉCLENCHE en sortie : aucun direct.
+  ⬆ DÉCLENCHÉ en entrée :
+    - Terme utilisé 2+ fois ailleurs
+    - Nouveau jargon dans context.md ou code
+  🔗 RÉFÉRENCÉ PAR : tous les autres fichiers (via jargon).
+
+CHECKLIST PRÉ-ÉCRITURE
+  □ Terme utilisé au moins 2 fois dans brain ou code ?
+  □ Format **Terme** : ... respecté ?
+  □ Convention (alpha/thématique) cohérente avec le reste ?
+
+BUDGET DE LIGNES
+  Pas de hard limit. Au-delà de 200 entrées, segmenter clairement par thème.
+
+NE PAS METTRE ICI
+  - Concepts qui demandent > 5 lignes → context.md
+  - Décisions sur la nomenclature → decisions.md
 ════════════════════════════════════════════════════════════════════
 -->
 
-# Glossary — Lexique du projet
+# GLOSSARY — Lexique du projet
+
+> 🧠 **Brain map** : [bios](bios.md) · [state](state.md) · [context](context.md) · **glossary** · [golden_rules](golden_rules.md) · [errors](erreur_a_ne_plus_faire.md) · [decisions](decisions.md) · [learnings](learnings.md) · [to-do](to-do.md) · [method](method.md) · [inventory](inventory.md) · [evolution](brain_evolution.md) · [_archive](_archive/)
 
 > Convention choisie : {{alphabétique | thématique}}
 
-## {{Thème 1 — ex. "Domaine métier"}}
+## {{Thème 1 — ex: "Domaine métier"}}
 
-**{{Terme}}** : définition en 2-5 lignes. Contexte projet.
-
-**{{Terme}}** : ...
-
-## {{Thème 2 — ex. "Infrastructure technique"}}
+**{{Terme}}** : définition courte. Pertinence pour CE projet.
 
 **{{Terme}}** : ...
 
-## {{Thème 3 — ex. "Sélecteurs DOM / APIs"}}
+## {{Thème 2 — ex: "Infrastructure / Stack"}}
 
 **{{Terme}}** : ...
+
+## {{Thème 3 — ex: "Identifiants / clés / sélecteurs"}}
+
+**{{Terme}}** : ...
+
+## Acronymes courts fréquents
+
+- **{{ACR}}** : {{développé}} — {{contexte projet}}
+- **{{ACR}}** : ...
